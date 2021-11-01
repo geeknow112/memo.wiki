@@ -1,0 +1,70 @@
+# ツイートを取得
+
+import tweepy
+import time
+import random
+import sys
+
+# 取得した各種キーを格納---------------------------------------------
+consumer_key ="6X5WoqpjShCgPVvipQQ6aEVLm"
+consumer_secret ="FdRkKXpdcM3WUD3cNHet1FeBSEJbqt40bQTe2uYvUqQAqDtsau"
+access_token="3009736928-IvceHOtALGPI3b0Od2kWE7r1OKxP8fbVpIwsfIP"
+access_token_secret ="WYhXGZ07p0ZNqH6LMNfSD19OQob08DSul1lsSrIwvly2U"
+
+# Twitterオブジェクトの生成
+auth = tweepy.OAuthHandler(consumer_key, consumer_secret)
+auth.set_access_token(access_token, access_token_secret)
+api = tweepy.API(auth)
+#-------------------------------------------------------------------
+
+args = sys.argv
+
+#word = ["投資"]
+word = args[1]
+set_count = 30
+results = api.search(q=word, count=set_count)
+
+for result in results:
+    username = result.user._json['screen_name']
+    user_id = result.id
+
+    print(user_id)
+    #print(result)
+    print(result.favorite_count)
+    #print(result.favorited)%exit()
+    if not result.favorited == True and result.favorite_count < 5:
+        api.create_favorite(id=user_id)
+
+    '''
+    print("ユーザーID："+str(user_id))
+    user = result.user.name
+    print("ユーザー名："+user)
+    tweet = result.text
+    print("ユーザーのコメント："+tweet)
+    '''
+    sp = random.randint(1, 4)
+    print(sp)
+    time.sleep(sp)
+exit()
+
+# いいねを投稿
+t = api.home_timeline()[0]
+print(t.id)
+print(t.user)
+api.create_favorite(id=api.home_timeline()[0].id)
+exit()
+
+#ツイートを投稿
+Account = "geeknow112" #取得したいユーザーのユーザーIDを代入
+tweets = api.user_timeline(Account, count=200, page=1)
+num = 1 #ツイート数を計算するための変数
+for tweet in tweets:
+    print('twid : ', tweet.id)               # tweetのID
+    print('user : ', tweet.user.screen_name)  # ユーザー名
+    print('date : ', tweet.created_at)      # 呟いた日時
+    print(tweet.text)                  # ツイート内容
+    print('favo : ', tweet.favorite_count)  # ツイートのいいね数
+    print('retw : ', tweet.retweet_count)  # ツイートのリツイート数
+    print('ツイート数 : ', num) # ツイート数
+    print('='*80) # =を80個表示
+    num += 1 # ツイート数を計算
