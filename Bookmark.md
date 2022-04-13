@@ -1,2 +1,2 @@
 # my site
-hack-note.com
+## https://hack-note.com
